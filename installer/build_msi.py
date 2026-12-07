@@ -121,9 +121,9 @@ def identity(name):
     return "{" + str(uuid.uuid5(NAMESPACE, name)).upper() + "}"
 
 ARCH = {"x86": ("Intel", 0, 0x014c), "x64": ("x64", 256, 0x8664), "ARM64": ("Arm64", 256, 0xaa64)}
-VERSION = "0.1.0"
-INSTALLER_REVISION = "release-0.1"
-DISPLAY = "Version 0.1"
+VERSION = "0.1.1"
+INSTALLER_REVISION = "release-0.1.1"
+DISPLAY = "Version 0.1.1"
 PAYLOAD = [
     ("FileApp", "QuietSwitch.exe", None),
     ("FileAbout", "About.txt", "About.txt"),
@@ -261,7 +261,7 @@ def build(architecture, executable, source, notices, output, staging):
         ])
         db.table("File",["File CHAR(72) NOT NULL","Component_ CHAR(72) NOT NULL","FileName CHAR(255) NOT NULL","FileSize LONG NOT NULL",
             "Version CHAR(72)","Language CHAR(20)","Attributes SHORT","Sequence SHORT NOT NULL"],"File",[
-            (key,"App",name,path.stat().st_size,"0.1.0.0" if key=="FileApp" else None,None,16384,index)
+            (key,"App",name,path.stat().st_size,"0.1.1.0" if key=="FileApp" else None,None,16384,index)
             for index,(key,name,path) in enumerate(paths,1)
         ])
         db.table("Media",["DiskId SHORT NOT NULL","LastSequence SHORT NOT NULL","DiskPrompt CHAR(64)","Cabinet CHAR(255)",

@@ -167,7 +167,7 @@ internal static class Smoke
             CheckRounded(about);
             var all = Descendants(about).ToArray();
             Capture(about, "about", language);
-            if (!all.OfType<TrayParagraph>().Any(paragraph => paragraph.Text.Contains(strings.Text("Version 0.1"), StringComparison.Ordinal)))
+            if (!all.OfType<TrayParagraph>().Any(paragraph => paragraph.Text.Contains(strings.Text("Version 0.1.1"), StringComparison.Ordinal)))
                 throw new InvalidOperationException("About does not show the release version.");
             var profile = all.OfType<LinkLabel>().Single();
             if (profile.Text != strings.Text("Built by Yamen Alshafai") ||
@@ -355,7 +355,7 @@ internal static class Smoke
             !tray.Menu.Items.OfType<ToolStripMenuItem>().Any(item => item.Text == "&Appearance"))
             throw new InvalidOperationException("Device icons, About, or Appearance are missing.");
 
-        if (!AboutDialog.ReadText().Contains("Version 0.1", StringComparison.Ordinal) ||
+        if (!AboutDialog.ReadText().Contains("Version 0.1.1", StringComparison.Ordinal) ||
             !AboutDialog.ReadText().Contains("Yamen Alshafai", StringComparison.Ordinal))
             throw new InvalidOperationException("The About release label is missing.");
         tray.Menu.ApplyTheme(theme);

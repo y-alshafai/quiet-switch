@@ -29,7 +29,7 @@ docker buildx build --target installer --output type=local,dest=installer-output
 The architecture-specific MSI packages can also be built offline on Windows. Use the matching self-contained executable and the .NET runtime license and notices directory. MSI setup uses an English wizard, and the installed app provides all three languages.
 
 ```powershell
-python installer/build_msi.py --arch ARM64 --exe release/win-arm64/QuietSwitch.exe --notices runtime-notices --work installer-output --output installer-output/Quiet-Switch-0.1-Setup-ARM64.msi
+python installer/build_msi.py --arch ARM64 --exe release/win-arm64/QuietSwitch.exe --notices runtime-notices --work installer-output --output installer-output/Quiet-Switch-0.1.1-Setup-ARM64.msi
 ```
 
 The MSI builder reads the executable architecture, validates the package with Windows Installer, extracts the embedded cabinet, and compares every stored file to its original.

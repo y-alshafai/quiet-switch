@@ -1,5 +1,5 @@
 Quiet Switch
-Version 0.1
+Version 0.1.1
 
 Quiet Switch puts Wi-Fi, camera, and microphone controls in the Windows
 tray. Click or hover over the tray icon to open the controls.

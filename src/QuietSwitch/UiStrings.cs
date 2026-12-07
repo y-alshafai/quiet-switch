@@ -104,7 +104,7 @@ internal sealed class UiStrings(UiLanguage language)
         ["Close"] = ("Fermer", "إغلاق"),
         ["Built by Yamen Alshafai"] = ("Créé par Yamen Alshafai", "تطوير Yamen Alshafai"),
         ["Could not open GitHub."] = ("Impossible d’ouvrir GitHub.", "تعذّر فتح GitHub."),
-        ["Version 0.1"] = ("Version 0.1", "الإصدار 0.1"),
+        ["Version 0.1.1"] = ("Version 0.1.1", "الإصدار 0.1.1"),
         ["Quiet Switch controls Wi-Fi and device-wide camera and microphone access from the Windows notification area."] = ("Quiet Switch contrôle le Wi-Fi et l’accès global à la caméra et au microphone depuis la zone de notification Windows.", "يتيح Quiet Switch التحكم في Wi‑Fi وفي الوصول إلى الكاميرا والميكروفون على مستوى الجهاز من منطقة الإعلام في ويندوز."),
         ["Use Privacy Mode to turn off camera and microphone access together. Windows may ask for administrator approval."] = ("Le mode confidentialité coupe l’accès à la caméra et au microphone. Windows peut demander une autorisation administrateur.", "أوقف الوصول إلى الكاميرا والميكروفون معًا باستخدام وضع الخصوصية. قد يطلب ويندوز موافقة المسؤول."),
         ["Temporary access: keep Quiet Switch running. Windows may ask for approval again when the timer expires."] = ("Pour l’accès temporaire, laissez Quiet Switch ouvert. Windows peut redemander une autorisation à la fin du délai.", "للوصول المؤقت، أبقِ Quiet Switch قيد التشغيل. قد يطلب ويندوز الموافقة مجددًا عند انتهاء المدة."),
