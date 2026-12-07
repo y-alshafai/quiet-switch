@@ -1,0 +1,13 @@
+Quiet Switch
+Version 0.1
+Built by Yamen Alshafai
+Designer on GitHub: https://github.com/y-alshafai
+
+Quiet Switch is an open-source Windows tray utility for Wi-Fi, camera access, and microphone access.
+
+Hover over the tray icon to open the controls. Use Appearance to choose System, Light, or Dark. Turn on Start with Windows to open the selected copy at sign-in.
+
+Privacy Mode turns off camera and microphone access together. Temporary access is available for Wi-Fi, camera, and microphone. Choose a preset or enter a duration from 1 to 1440 minutes. Keep Quiet Switch running until the timer ends. Windows may request administrator approval for camera or microphone changes.
+
+The portable edition includes its runtime. Quiet Switch runs locally in the notification area without an account, telemetry, or an installed background service. Start with Windows is optional.
+
