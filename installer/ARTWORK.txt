@@ -1,10 +1,6 @@
-Installer artwork
+Quiet Switch installer artwork
 
-The original illustration was generated with the built-in image generator. The NSIS bitmaps are two crops of the same illustration.
+The NSIS installer uses two crops of one generated illustration:
 
-Setup-Wizard.bmp is the 164 × 314 welcome and finish image.
-Setup-Header.bmp is the 150 × 57 header image shown during setup.
-
-Generation prompt
-
-Use case: ads-marketing. Asset: narrow vertical installer welcome and finish illustration for Quiet Switch, a Windows tray utility. Make a premium minimalist still-life in portrait roughly 1:2, safe when center cropped to 164×314. Soft clay-like 3D with flat muted slate-blue background; one central small stack of three floating rounded horizontal toggle rails with rounded knobs, reminiscent of physical porcelain controls. Glaze colors ice blue, soft green, and pale coral, and gentle shadows. Place the entire stack in the central 65% of width and height so edges crop cleanly. Clean Material Design-inspired product lighting. No logo, text, letters, watermark, computer screen, or surrounding props.
+- Setup-Wizard.bmp (164 × 314) for the welcome and finish pages.
+- Setup-Header.bmp (150 × 57) for the setup header.

@@ -103,7 +103,6 @@ internal sealed class UiStrings(UiLanguage language)
         ["Clipboard unavailable"] = ("Presse-papiers indisponible", "الحافظة غير متاحة"),
         ["Close"] = ("Fermer", "إغلاق"),
         ["Built by Yamen Alshafai"] = ("Créé par Yamen Alshafai", "تطوير Yamen Alshafai"),
-        ["Designer on GitHub"] = ("Créateur sur GitHub", "المصمّم على GitHub"),
         ["Could not open GitHub."] = ("Impossible d’ouvrir GitHub.", "تعذّر فتح GitHub."),
         ["Version 0.1"] = ("Version 0.1", "الإصدار 0.1"),
         ["Quiet Switch controls Wi-Fi and device-wide camera and microphone access from the Windows notification area."] = ("Quiet Switch contrôle le Wi-Fi et l’accès global à la caméra et au microphone depuis la zone de notification Windows.", "يتيح Quiet Switch التحكم في Wi‑Fi وفي الوصول إلى الكاميرا والميكروفون على مستوى الجهاز من منطقة الإعلام في ويندوز."),

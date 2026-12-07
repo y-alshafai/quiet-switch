@@ -18,7 +18,7 @@ internal static class AboutDialog
         var layout = dialog.LayoutWithHeader("Quiet Switch", strings, 16, scrollIfNeeded: true);
         var font = new Font(dialog.Font.FontFamily, dialog.Font.SizeInPoints + 1, dialog.Font.Style);
         dialog.Disposed += (_, _) => font.Dispose();
-        AddText(1, $"{strings.Text("Version 0.1")} · {strings.Text("Built by Yamen Alshafai")}", palette.Muted);
+        AddText(1, strings.Text("Version 0.1"), palette.Muted);
         AddText(2, strings.Text("Open the tray panel to switch Wi-Fi on or off and change Windows camera or microphone access. Privacy Mode turns off camera and microphone access together."), palette.Text);
         AddText(3, strings.Text("Temporary access turns the selected control off at the end of its timer. Keep Quiet Switch running until then. Windows may ask for administrator approval when camera or microphone access changes."), palette.Text);
         AddText(4, strings.Text("The portable edition includes its runtime. Quiet Switch runs locally in the tray without an account, telemetry, or an installed background service. Start with Windows is optional."), palette.Text);
@@ -26,7 +26,7 @@ internal static class AboutDialog
         const string profile = "https://github.com/y-alshafai";
         var github = new LinkLabel
         {
-            Text = strings.Text("Designer on GitHub") + " · @y-alshafai",
+            Text = strings.Text("Built by Yamen Alshafai"),
             LinkColor = palette.On, ActiveLinkColor = palette.Text, VisitedLinkColor = palette.On,
             AutoSize = true, Dock = DockStyle.Fill, Margin = new Padding(3, 0, 3, 8),
             UseMnemonic = false

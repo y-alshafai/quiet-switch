@@ -177,7 +177,7 @@ def dialogs(db, artwork):
     for dialog in ("Welcome", "Maintenance", "Finished"):
         item(dialog,"Image","Bitmap",0,0,94,181,"Artwork")
         item(dialog,"Heading","Text",108,18,238,24,"{\\Heading}Quiet Switch")
-    item("Welcome","Version","Text",108,46,239,20,f"{DISPLAY} · Built by Yamen Alshafai")
+    item("Welcome","Version","Text",108,46,239,20,DISPLAY)
     item("Welcome","Note","Text",108,71,239,28,"Setup installs Quiet Switch for your Windows account and adds a Start menu shortcut.")
     item("Welcome","Desktop","CheckBox",108,109,208,15,"Create a desktop shortcut","QSDESKTOP","Install")
     item("Welcome","Install","PushButton",188,151,72,19,"&Install",next_="Cancel")

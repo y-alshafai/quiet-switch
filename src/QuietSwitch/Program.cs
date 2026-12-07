@@ -16,17 +16,15 @@ internal static class Program
         Application.SetColorMode(SystemColorMode.System);
         using var tray = new Tray();
         if (args is ["--show"])
-        {
-            EventHandler? show = null;
-            show = (_, _) =>
-            {
-                Application.Idle -= show;
-                tray.ShowNow();
-            };
-            Application.Idle += show;
-        }
+            Application.Idle += ShowOnIdle;
+
         Application.Run(tray);
         return 0;
-    }
 
+        void ShowOnIdle(object? sender, EventArgs e)
+        {
+            Application.Idle -= ShowOnIdle;
+            tray.ShowNow();
+        }
+    }
 }

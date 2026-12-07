@@ -170,9 +170,10 @@ internal static class Smoke
             if (!all.OfType<TrayParagraph>().Any(paragraph => paragraph.Text.Contains(strings.Text("Version 0.1"), StringComparison.Ordinal)))
                 throw new InvalidOperationException("About does not show the release version.");
             var profile = all.OfType<LinkLabel>().Single();
-            if (profile.Links[0].LinkData as string != "https://github.com/y-alshafai" ||
+            if (profile.Text != strings.Text("Built by Yamen Alshafai") ||
+                profile.Links[0].LinkData as string != "https://github.com/y-alshafai" ||
                 !AboutDialog.ReadText().Contains("https://github.com/y-alshafai", StringComparison.Ordinal))
-                throw new InvalidOperationException("The designer's GitHub profile is missing from About.");
+                throw new InvalidOperationException("About is missing the author credit or GitHub link.");
             foreach (var paragraph in all.OfType<TrayParagraph>())
             {
                 if (paragraph.Rtf?.Contains(@"\qj", StringComparison.Ordinal) != true ||
