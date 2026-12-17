@@ -1,31 +1,26 @@
 # Quiet Switch
 
-Quiet Switch is a Windows tray utility for Wi-Fi, camera, and microphone controls. Open the tray panel to check device status, change access, or set a timer.
+Quiet Switch is a small, open-source Windows tray app for Wi-Fi, camera, and microphone access. Open the panel to see the current Windows settings, change access, or set a timer.
 
 <p>
   <img src="docs/screenshots/tray.png" height="270" alt="Quiet Switch tray panel with three device controls">
-  <img src="docs/screenshots/timer.png" height="270" alt="Quiet Switch temporary Wi-Fi access dialog">
+  <img src="docs/screenshots/timer.png" height="270" alt="Quiet Switch temporary access dialog with duration presets">
 </p>
 
 ## Download
 
-[Download Quiet Switch](https://github.com/y-alshafai/quiet-switch/releases/latest) for Windows 11 or Windows 10 version 2004 (build 19041) or later. Choose the installer (MSI) or portable ZIP for ARM64, x64, or x86. Find your architecture under **Settings > System > About > System type**. Hardware and Windows policy can limit which controls are available.
+Choose a portable ZIP or MSI installer for ARM64, x64, or x86 from the [latest release](https://github.com/y-alshafai/quiet-switch/releases/latest). Your PC's architecture is under **Settings → System → About → System type**. Quiet Switch supports Windows 11 and Windows 10 version 2004 or later. Open `QuietSwitch.exe` after extracting the portable ZIP.
 
-For the portable edition, extract the ZIP and open `QuietSwitch.exe`. The runtime is included. The release includes SHA-256 checksums.
+The Rust edition uses native Windows APIs. It runs locally without an account, telemetry, or an installed background service. Device polling stops while the tray panel is closed. The release includes SHA-256 checksums.
 
 ## Use Quiet Switch
 
-- Click or hover over the tray icon to open the controls.
-- Use **Privacy mode** to turn off camera and microphone access together. Windows may ask for administrator approval.
-- Use **Temporary access** to turn a control off when its timer ends. Keep Quiet Switch running until then.
-- Use **Appearance** and **Language** to set your theme and choose English, French, or Arabic.
+- Hover over or select the tray icon by the clock.
+- Use **Privacy mode** to turn off camera and microphone access together. Windows may request administrator approval when you change either setting.
+- Use **Temporary access** to set an end time for Wi-Fi, camera, or microphone access. Keep the app running for the timer to finish.
+- Open **Appearance** to choose a theme or **Panel options** for English, French, Arabic, keyboard shortcuts, or pinning.
+- Turn on **Start with Windows** to open this copy at sign-in.
 
-Quiet Switch runs locally without an account, telemetry, or an installed background service.
+See the [build and test instructions](BUILDING.md) to work on the code. Bug reports, suggestions, and pull requests are welcome. Include the app version, Windows version, architecture, and steps to reproduce when you [open an issue](https://github.com/y-alshafai/quiet-switch/issues).
 
-## Build and contribute
-
-See [build and test instructions](BUILDING.md). To [report a bug or suggest a change](https://github.com/y-alshafai/quiet-switch/issues), include your app version, Windows version, architecture, and steps to reproduce. Remove personal paths and account names from attachments.
-
-Source licensed under the [MIT License](LICENSE).
-
-Built by [Yamen Alshafai](https://github.com/y-alshafai).
+Quiet Switch is released under the [MIT License](LICENSE).

@@ -121,15 +121,15 @@ def identity(name):
     return "{" + str(uuid.uuid5(NAMESPACE, name)).upper() + "}"
 
 ARCH = {"x86": ("Intel", 0, 0x014c), "x64": ("x64", 256, 0x8664), "ARM64": ("Arm64", 256, 0xaa64)}
-VERSION = "0.1.1"
-INSTALLER_REVISION = "release-0.1.1"
-DISPLAY = "Version 0.1.1"
+VERSION = "0.1.0"
+LAST_LEGACY_VERSION = "0.1.1"
+INSTALLER_REVISION = "rust-0.1-privacy"
+DISPLAY = "Version 0.1"
 PAYLOAD = [
     ("FileApp", "QuietSwitch.exe", None),
     ("FileAbout", "About.txt", "About.txt"),
     ("FileGuide", "README.md", "README.md"),
     ("FileLicense", "LICENSE", "LICENSE"),
-    ("FileDotnet", "Dotnet-License.txt", None),
     ("FileNotices", "Third-Party-Notices.txt", None),
 ]
 
@@ -211,7 +211,7 @@ def build(architecture, executable, source, notices, output, staging):
         handle.seek(struct.unpack("<I",handle.read(4))[0])
         assert handle.read(4) == b"PE\0\0" and struct.unpack("<H",handle.read(2))[0] == machine
 
-    provided = {"FileApp": executable, "FileDotnet": notices / "LICENSE.txt", "FileNotices": notices / "ThirdPartyNotices.txt"}
+    provided = {"FileApp": executable, "FileNotices": notices / "ThirdPartyNotices.txt"}
     paths = [(key, filename, source / relative if relative else provided[key]) for key, filename, relative in PAYLOAD]
     ddf = staging / "setup.ddf"
     ddf.write_text("\n".join([
@@ -228,7 +228,7 @@ def build(architecture, executable, source, notices, output, staging):
     with Database(output, 3) as db:
         props = {
             "ProductName":"Quiet Switch", "ProductVersion":VERSION, "ProductLanguage":"1033",
-            "Manufacturer":"Yamen Alshafai",
+            "Manufacturer":"Quiet Switch",
             "ProductCode":identity(f"Quiet Switch {architecture} {VERSION} {INSTALLER_REVISION}"), "UpgradeCode":upgrade,
             "INSTALLLEVEL":"1", "ARPNOMODIFY":"1",
             "SecureCustomProperties":"QSDESKTOP;OLDNSIS;RELATEDQUIETSWITCH;QSOSBUILD;QSOSBUILD64;QSSTOREDIR;QSDEFAULTDESKTOP;INSTALLDIR",
@@ -261,7 +261,7 @@ def build(architecture, executable, source, notices, output, staging):
         ])
         db.table("File",["File CHAR(72) NOT NULL","Component_ CHAR(72) NOT NULL","FileName CHAR(255) NOT NULL","FileSize LONG NOT NULL",
             "Version CHAR(72)","Language CHAR(20)","Attributes SHORT","Sequence SHORT NOT NULL"],"File",[
-            (key,"App",name,path.stat().st_size,"0.1.1.0" if key=="FileApp" else None,None,16384,index)
+            (key,"App",name,path.stat().st_size,"0.1.0.0" if key=="FileApp" else None,None,16384,index)
             for index,(key,name,path) in enumerate(paths,1)
         ])
         db.table("Media",["DiskId SHORT NOT NULL","LastSequence SHORT NOT NULL","DiskPrompt CHAR(64)","Cabinet CHAR(255)",
@@ -276,7 +276,7 @@ def build(architecture, executable, source, notices, output, staging):
         compatibility_guard(db)
         db.table("Upgrade",["UpgradeCode CHAR(38) NOT NULL","VersionMin CHAR(20)","VersionMax CHAR(20)","Language CHAR(20)",
             "Attributes LONG NOT NULL","Remove CHAR(255)","ActionProperty CHAR(72) NOT NULL"],"UpgradeCode VersionMin VersionMax Language Attributes",[
-            (upgrade,None,VERSION,None,512,None,"RELATEDQUIETSWITCH"),
+            (upgrade,None,LAST_LEGACY_VERSION,None,512,None,"RELATEDQUIETSWITCH"),
         ])
         db.table("CustomAction",["Action CHAR(72) NOT NULL","Type SHORT NOT NULL","Source CHAR(72)","Target CHAR(255)","ExtendedType LONG"],"Action",[
             ("SetArpPath",51,"ARPINSTALLLOCATION","[INSTALLDIR]",None),
@@ -308,7 +308,7 @@ def build(architecture, executable, source, notices, output, staging):
         dialogs(db,source / "installer" / "Setup-Wizard.bmp")
         app_digest = digest(executable)
         schema_digest = digest(Path(__file__))
-        db.summary({2:"Quiet Switch Setup",3:f"{DISPLAY} ({architecture})",4:"Yamen Alshafai",
+        db.summary({2:"Quiet Switch Setup",3:f"{DISPLAY} ({architecture})",4:"Quiet Switch",
             7:platform+";1033",9:identity("Quiet Switch "+architecture+" "+app_digest+" "+schema_digest),14:500,15:10,18:"Quiet Switch installer builder",19:2})
         check(commit(db.handle), "Commit MSI")
     check(verify_package(str(output)), "Verify Windows Installer package")

@@ -1,37 +1,25 @@
-# Building Quiet Switch
+# Build and test Quiet Switch
 
-The source is C# and Windows Forms with .NET 10. It uses the Windows radio and notification-area APIs, and the Windows Settings administrator flow for device-wide camera and microphone access. The privacy flow and its read-back registry values are Windows implementation details and may vary by build. The build restores Microsoft targeting and runtime packs automatically.
+Quiet Switch is a native Rust application for Windows 10 version 2004 or later and Windows 11.
 
-Use Docker Desktop in Linux container mode:
+## Windows executables
 
-```powershell
-docker buildx build --progress plain --output type=local,dest=release .
-```
-
-The Docker build runs the behavior tests and publishes self-contained Windows executables for x86, x64 and ARM64. Use a Windows desktop session to test the native UI and hardware:
+Install Rust 1.100.1 or later and put LLVM-MinGW UCRT on your PATH. Add the Windows targets and build:
 
 ```powershell
-dotnet run --project tests/WindowsSmoke -c Release
-dotnet run --project tests/WindowsSmoke -c Release -- --popup popup.png
-dotnet run --project tests/WindowsSmoke -c Release -- --microphone
-dotnet run --project tests/WindowsSmoke -c Release -- --wifi
-dotnet run --project tests/WindowsSmoke -c Release -- --camera
+rustup target add aarch64-pc-windows-gnullvm x86_64-pc-windows-gnullvm i686-pc-windows-gnullvm
+cargo test --locked
+cargo build --release --locked --target aarch64-pc-windows-gnullvm
 ```
 
-The access tests may show a Windows administrator prompt. The tests restore the original settings. The Wi-Fi test briefly disconnects a Wi-Fi connection.
+Use the corresponding target for x64 or x86. The resulting executable is `target/<target>/release/quiet-switch.exe`.
 
-Build the setup wizard with the `installer` Docker target, which runs the NSIS compiler:
+## Docker
 
-```powershell
-docker buildx build --target installer --output type=local,dest=installer-output .
-```
+On a Linux ARM64 Docker host, use the Rust 1.100.1 Bookworm image and the official LLVM-MinGW UCRT archive for Linux ARM64. Mount the repository at `/source`, the archive at `/toolchain.tar.xz`, and an empty writable output folder at `/out`. Run `sh /source/build-docker.sh` inside the container. The script runs the Rust behavior tests, builds all three Windows targets, and inspects their PE headers.
 
-The architecture-specific MSI packages can also be built offline on Windows. Use the matching self-contained executable and the .NET runtime license and notices directory. MSI setup uses an English wizard, and the installed app provides all three languages.
+## Installers and Windows tests
 
-```powershell
-python installer/build_msi.py --arch ARM64 --exe release/win-arm64/QuietSwitch.exe --notices runtime-notices --work installer-output --output installer-output/Quiet-Switch-0.1.1-Setup-ARM64.msi
-```
+Run `python installer/build_msi.py --help` on Windows. The builder needs the architecture-specific executable and a notices directory containing `ThirdPartyNotices.txt`. It verifies the MSI and checks the embedded cabinet against the inputs.
 
-The MSI builder reads the executable architecture, validates the package with Windows Installer, extracts the embedded cabinet, and compares every stored file to its original.
-
-Released under the [MIT License](LICENSE).
+For desktop smoke tests, install Pillow in your test Python environment. Run `python tests/windows_smoke.py <QuietSwitch.exe>`. Run `python tests/benchmark.py --help` for the process benchmark. Native Windows is needed for system tray and hardware verification.

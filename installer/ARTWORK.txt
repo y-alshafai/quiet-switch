@@ -1,6 +1,4 @@
-Quiet Switch installer artwork
+Installer artwork
 
-The NSIS installer uses two crops of one generated illustration:
-
-- Setup-Wizard.bmp (164 × 314) for the welcome and finish pages.
-- Setup-Header.bmp (150 × 57) for the setup header.
+Setup-Wizard.bmp is the 164 × 314 welcome and finish image.
+Setup-Header.bmp is the 150 × 57 header image shown during setup.

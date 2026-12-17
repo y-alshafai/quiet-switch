@@ -1,7 +1,8 @@
-**/bin/
-**/obj/
-/.vs/
-/release/
-/installer-output/
-*.csproj.user
-*.suo
+/target/
+/build/
+/stage/
+__pycache__/
+*.log
+*.msi
+*.exe
+*.zip
