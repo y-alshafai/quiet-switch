@@ -1,0 +1,28 @@
+Quiet Switch
+Version 1.0.0
+Built by Yamen Alshafai
+Designer on GitHub: https://github.com/y-alshafai
+
+Quiet Switch turns Wi-Fi, camera access and microphone access on or off from
+the notification area by the clock.
+
+Written in Rust. Made for Windows 11 on ARM: 100% native ARM64, with no
+emulation. It does not run on Intel or AMD PCs.
+
+START
+
+Extract the ZIP to a folder you will keep, then open QuietSwitch.exe. Rest the
+pointer on its icon by the clock, or click it, to open the panel. The icon may
+be behind the small arrow. You can turn on Start with Windows in Settings.
+
+PRIVACY
+
+Everything stays on this PC. There is no account, telemetry or background
+service, and the program never uses the internet connection.
+
+REMOVE
+
+Turn off Start with Windows, exit from Settings and delete the program. Your
+theme, language and shortcut are in HKEY_CURRENT_USER\Software\QuietSwitch.
+
+MIT License. The components it contains are listed in ThirdPartyNotices.txt.
